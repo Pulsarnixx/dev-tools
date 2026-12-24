@@ -32,6 +32,7 @@ int main() {
     std::string line;
     long long total = 0;
     int count = 0;
+    int vat = readSetting(config, "vat");
 
     while (std::getline(orders, line)) {
         std::istringstream fields(line);
@@ -42,7 +43,7 @@ int main() {
         std::getline(fields, price, ',');
 
         const long long net = std::stoll(quantity) * std::stoll(price);
-        const long long gross = net * (100 + readSetting(config, "vat")) / 100;
+        const long long gross = net * (100 + vat) / 100;
 
         std::cout << "Zamówienie " << id << ": " << product << " x" << quantity
                   << " = " << formatMoney(gross) << '\n';
